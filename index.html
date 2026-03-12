@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanobot Husk — Guia Completo de Instalação</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --surface3: #1c2330;
+    --border: #30363d;
+    --border-glow: #58a6ff33;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --accent-blue: #58a6ff;
+    --accent-cyan: #39d0d8;
+    --accent-green: #3fb950;
+    --accent-orange: #f0883e;
+    --accent-purple: #bc8cff;
+    --accent-pink: #ff7b72;
+    --gemini: #4285f4;
+    --claude: #da7756;
+    --telegram: #229ed9;
+    --wsl: #e95420;
+    --step-1: #58a6ff;
+    --step-2: #3fb950;
+    --step-3: #f0883e;
+    --step-4: #bc8cff;
+    --step-5: #39d0d8;
+    --step-6: #ff7b72;
+    --step-7: #ffa657;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.15;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #58a6ff12 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    animation: blink 1.5s ease infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 50%, var(--accent-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-stack {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .stack-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .stack-tag:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+  }
+
+  .stack-tag .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .hero-scroll {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+
+  .hero-scroll::after {
+    content: '↓';
+    animation: bounce 2s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 12, 16, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    white-space: nowrap;
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid var(--border);
+    margin-right: 1rem;
+    text-decoration: none;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a:hover { color: var(--text); border-bottom-color: var(--accent-blue); }
+
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .wide-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 5rem 0 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+  }
+
+  .section-title-wrap { flex: 1; }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.7;
+  }
+
+  .section h2 {
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .card p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 3px;
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  .step-body { padding-bottom: 1rem; }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    position: relative;
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0.75rem 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .code-dots { display: flex; gap: 6px; }
+  .code-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .code-copy {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .code-copy:hover {
+    background: var(--surface3);
+    color: var(--text);
+    border-color: var(--accent-blue);
+  }
+
+  .code-content {
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .code-content .prompt { color: var(--accent-green); user-select: none; }
+  .code-content .comment { color: var(--text-dim); font-style: italic; }
+  .code-content .string { color: var(--accent-orange); }
+  .code-content .key { color: var(--accent-blue); }
+  .code-content .val { color: var(--accent-cyan); }
+  .code-content .hl { background: #58a6ff15; display: inline-block; width: 100%; border-left: 2px solid var(--accent-blue); padding-left: 4px; }
+
+  /* ── ALERT / TIP BOXES ── */
+  .alert {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+  }
+
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-body { flex: 1; }
+  .alert-body strong { display: block; margin-bottom: 3px; font-size: 0.9rem; }
+
+  .alert-info { background: #58a6ff0d; border: 1px solid #58a6ff33; color: var(--accent-blue); }
+  .alert-info .alert-body { color: var(--text-muted); }
+  .alert-info .alert-body strong { color: var(--accent-blue); }
+
+  .alert-warn { background: #f0883e0d; border: 1px solid #f0883e33; }
+  .alert-warn .alert-body { color: var(--text-muted); }
+  .alert-warn .alert-body strong { color: var(--accent-orange); }
+
+  .alert-success { background: #3fb9500d; border: 1px solid #3fb95033; }
+  .alert-success .alert-body { color: var(--text-muted); }
+  .alert-success .alert-body strong { color: var(--accent-green); }
+
+  .alert-tip { background: #bc8cff0d; border: 1px solid #bc8cff33; }
+  .alert-tip .alert-body { color: var(--text-muted); }
+  .alert-tip .alert-body strong { color: var(--accent-purple); }
+
+  /* ── AI TABS ── */
+  .ai-tabs-container { margin: 2rem 0; }
+
+  .ai-tabs-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .ai-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--surface2);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    bottom: -1px;
+  }
+
+  .ai-tab.active-gemini {
+    background: var(--surface);
+    border-color: var(--gemini);
+    color: #7cb9ff;
+  }
+
+  .ai-tab.active-claude {
+    background: var(--surface);
+    border-color: var(--claude);
+    color: #f0a890;
+  }
+
+  .ai-tab-icon { font-size: 1rem; }
+
+  .ai-tab-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0 10px 10px 10px;
+    padding: 1.5rem;
+    display: none;
+  }
+
+  .ai-tab-content.active { display: block; }
+
+  .ai-tab-content.gemini-content { border-color: var(--gemini); }
+  .ai-tab-content.claude-content { border-color: var(--claude); }
+
+  /* ── FILE VIEWER ── */
+  .file-tree {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 2;
+    margin: 1rem 0;
+  }
+
+  .file-tree .dir { color: var(--accent-blue); font-weight: 600; }
+  .file-tree .file { color: var(--text-muted); }
+  .file-tree .file.yaml { color: var(--accent-orange); }
+  .file-tree .file.md { color: var(--accent-cyan); }
+  .file-tree .file.py { color: var(--accent-purple); }
+  .file-tree .indent { display: inline-block; width: 20px; }
+  .file-tree .tree-line { color: var(--text-dim); }
+
+  /* ── COMPARISON ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .compare-card-head {
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-card-body { padding: 1rem 1.25rem; }
+
+  .compare-card-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .compare-card-body li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .compare-card-body li::before {
+    content: '→';
+    color: var(--accent-blue);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── TELEGRAM SECTION ── */
+  .tg-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .tg-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .tg-arrow {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    padding: 0 8px;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 1.5rem 0;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--accent-green); }
+
+  .check-item input[type="checkbox"] { display: none; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 0.7rem;
+  }
+
+  .check-item input:checked ~ .check-text { text-decoration: line-through; opacity: 0.5; }
+  .check-item input:checked + .check-box {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #000;
+  }
+
+  .check-item input:checked + .check-box::after { content: '✓'; }
+
+  /* ── HOSTING SECTION ── */
+  .hosting-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .hosting-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.2s;
+  }
+
+  .hosting-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(88, 166, 255, 0.1);
+  }
+
+  .hosting-card.recommended { border-color: var(--accent-green); }
+
+  .hosting-badge {
+    display: inline-block;
+    background: var(--accent-green);
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .hosting-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .hosting-card .price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    margin-bottom: 0.75rem;
+  }
+
+  .hosting-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+  .hosting-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    text-decoration: none;
+    border: 1px solid var(--accent-blue);
+    border-radius: 6px;
+    padding: 4px 12px;
+    transition: all 0.2s;
+  }
+
+  .hosting-card a:hover {
+    background: var(--accent-blue);
+    color: #000;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  footer .foot-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p { font-size: 0.85rem; color: var(--text-dim); }
+
+  /* ── INLINE CHIP ── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8em;
+    color: var(--accent-cyan);
+    vertical-align: middle;
+  }
+
+  /* ── PROGRESS INDICATOR ── */
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .prog-step {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+  }
+
+  .prog-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .prog-line {
+    width: 20px;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .prog-step.done .prog-dot { background: var(--accent-green); }
+  .prog-step.done { color: var(--accent-green); }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin: 2rem 0; }
+  .subsection h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── INLINE NOTE ── */
+  .note {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 4px;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  th {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    color: var(--text-muted);
+  }
+
+  tr:hover td { background: var(--surface2); }
+
+  td code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .nav a span { display: none; }
+    .section-header { flex-direction: column; gap: 0.75rem; }
+    .step-num { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">v0.1.4 · Windows + WSL2 + Ubuntu · 2025</div>
+  <h1>
+    <span>Nanobot Husk</span>
+    Guia Completo
+  </h1>
+  <p class="hero-subtitle">Do zero absoluto ao seu agente de IA rodando no Telegram — passo a passo para leigos e avançados.</p>
+  <div class="hero-stack">
+    <div class="stack-tag"><span class="dot" style="background:#0078d4"></span> Windows 11</div>
+    <div class="stack-tag"><span class="dot" style="background:#e95420"></span> WSL2</div>
+    <div class="stack-tag"><span class="dot" style="background:#e95420"></span> Ubuntu 24</div>
+    <div class="stack-tag"><span class="dot" style="background:#4285f4"></span> Gemini</div>
+    <div class="stack-tag"><span class="dot" style="background:#da7756"></span> Claude</div>
+    <div class="stack-tag"><span class="dot" style="background:#229ed9"></span> Telegram</div>
+  </div>
+  <div class="hero-scroll">role down para começar</div>
+</section>
+
+<!-- ══════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+<nav class="nav">
+  <a class="nav-logo" href="#">⬡ nanobot</a>
+  <a href="#prereqs"><span class="nav-num">01</span> <span>Pré-requisitos</span></a>
+  <a href="#wsl"><span class="nav-num">02</span> <span>WSL2</span></a>
+  <a href="#ubuntu"><span class="nav-num">03</span> <span>Ubuntu</span></a>
+  <a href="#nanobot"><span class="nav-num">04</span> <span>Nanobot</span></a>
+  <a href="#ai"><span class="nav-num">05</span> <span>IA (Gemini/Claude)</span></a>
+  <a href="#telegram"><span class="nav-num">06</span> <span>Telegram</span></a>
+  <a href="#run"><span class="nav-num">07</span> <span>Executar</span></a>
+  <a href="#hosting"><span class="nav-num">+</span> <span>Hospedar</span></a>
+</nav>
+
+<!-- ══════════════════════════════════
+     O QUE É NANOBOT
+════════════════════════════════════ -->
+<section class="section" id="intro">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--accent-cyan);color:var(--accent-cyan)">★</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--accent-cyan)">Introdução</div>
+        <h2>O que é o Nanobot Husk?</h2>
+        <p class="section-desc">Entenda o que você vai instalar antes de colocar a mão na massa.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Agente de IA pessoal</h3>
+        <p>Framework que conecta modelos de linguagem (Gemini, Claude) a ferramentas e canais como Telegram.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Leve e open-source</h3>
+        <p>Roda localmente no seu computador via WSL2 + Ubuntu. Sem mensalidade de servidor obrigatória.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>Telegram nativo</h3>
+        <p>Converse com seu agente direto no app — responde mensagens, executa tarefas, memória persistente.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>Extensível</h3>
+        <p>Defina ferramentas customizadas em YAML, crie múltiplos agentes com personalidades e contextos distintos.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-card-head">📦 Stack necessária</div>
+        <div class="compare-card-body">
+          <ul>
+            <li>Windows 10/11 (64-bit)</li>
+            <li>WSL2 (Windows Subsystem for Linux)</li>
+            <li>Ubuntu 22.04 ou 24.04 LTS</li>
+            <li>Python 3.10+</li>
+            <li>Nanobot Husk (via pip)</li>
+            <li>Chave de API: Gemini ou Claude</li>
+            <li>Bot Token do Telegram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-card-head">⏱ Tempo estimado</div>
+        <div class="compare-card-body">
+          <ul>
+            <li>WSL2 + Ubuntu: ~15 minutos</li>
+            <li>Configurar Ubuntu: ~10 minutos</li>
+            <li>Instalar Nanobot: ~5 minutos</li>
+            <li>Configurar IA: ~10 minutos</li>
+            <li>Criar Bot Telegram: ~5 minutos</li>
+            <li><strong style="color:var(--accent-green)">Total: ~45 minutos</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRÉ-REQUISITOS
+════════════════════════════════════ -->
+<section class="section" id="prereqs">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--step-1);color:var(--step-1)">01</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--step-1)">Passo 1</div>
+        <h2>Pré-requisitos</h2>
+        <p class="section-desc">Verifique se seu Windows está pronto para receber o WSL2.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-icon">ℹ️</div>
+      <div class="alert-body">
+        <strong>Requisitos mínimos</strong>
+        Windows 10 versão 2004 (build 19041) ou superior, ou Windows 11. Processador 64-bit. Virtualização habilitada na BIOS.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>🔍 Verificar versão do Windows</h3>
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:.75rem">Pressione <span class="chip">Win + R</span>, digite <span class="chip">winver</span> e aperte Enter.</p>
+      <div class="code-block">
+        <div class="code-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+            <span>PowerShell (Admin)</span>
+          </div>
+          <button class="code-copy" onclick="copyCode(this)">copy</button>
+        </div>
+        <div class="code-content"><span class="comment"># Verificar versão do Windows</span>
+<span class="prompt">PS></span> winver
+<span class="comment"># Verificar se virtualização está ativa</span>
+<span class="prompt">PS></span> systeminfo | findstr /i "virtualiz"</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>⚙️ Habilitar Virtualização na BIOS (se necessário)</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-marker">
+            <div class="step-dot" style="border-color:var(--step-1);color:var(--step-1)">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h3>Reiniciar e entrar na BIOS</h3>
+            <p>Reinicie o PC e pressione repetidamente <span class="chip">Del</span>, <span class="chip">F2</span> ou <span class="chip">F10</span> (depende da fabricante) durante o boot.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">
+            <div class="step-dot" style="border-color:var(--step-1);color:var(--step-1)">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h3>Localizar Intel VT-x / AMD-V</h3>
+            <p>Na aba <em>Advanced</em> ou <em>CPU Configuration</em>, ative <strong>Intel Virtualization Technology</strong> ou <strong>SVM Mode</strong> (AMD).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-marker">
+            <div class="step-dot" style="border-color:var(--step-1);color:var(--step-1)">3</div>
+          </div>
+          <div class="step-body">
+            <h3>Salvar e reiniciar</h3>
+            <p>Pressione <span class="chip">F10</span> para salvar e reiniciar normalmente no Windows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     WSL2
+════════════════════════════════════ -->
+<section class="section" id="wsl">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--wsl);color:var(--wsl)">02</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--wsl)">Passo 2</div>
+        <h2>Instalar WSL2</h2>
+        <p class="section-desc">O WSL2 é um subsistema Linux dentro do Windows. É aqui que o Nanobot vai rodar.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-body">
+        <strong>Abra o PowerShell como Administrador!</strong>
+        Clique com botão direito no menu Iniciar → "Terminal (Admin)" ou "PowerShell (Admin)". Sem isso, os comandos não funcionarão.
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--wsl);color:var(--wsl)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Instalar WSL2 + Ubuntu com um único comando</h3>
+          <p>Este comando instala tudo automaticamente — WSL2, kernel Linux e Ubuntu 24.04.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>PowerShell (Admin)</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">PS></span> wsl --install -d Ubuntu-24.04</div>
+          </div>
+          <div class="note">⏳ Aguarde o download (~1GB). O Windows vai pedir para reiniciar.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--wsl);color:var(--wsl)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Reiniciar o computador</h3>
+          <p>Após a instalação, reinicie o Windows. O Ubuntu vai terminar de instalar automaticamente no primeiro boot.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--wsl);color:var(--wsl)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Verificar instalação</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>PowerShell</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">PS></span> wsl --list --verbose
+<span class="comment"># Resultado esperado:</span>
+<span class="comment">#   NAME            STATE    VERSION</span>
+<span class="comment"># * Ubuntu-24.04    Running  2</span></div>
+          </div>
+          <div class="alert alert-success" style="margin-top:.75rem">
+            <div class="alert-icon">✅</div>
+            <div class="alert-body"><strong>VERSION deve ser 2!</strong> Se aparecer 1, rode: <span class="chip">wsl --set-version Ubuntu-24.04 2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--wsl);color:var(--wsl)">4</div>
+        </div>
+        <div class="step-body">
+          <h3>Abrir o Ubuntu pela primeira vez</h3>
+          <p>No menu Iniciar, procure por <strong>"Ubuntu"</strong> e clique para abrir. Aguarde a inicialização e <strong>crie seu usuário Linux</strong> quando solicitado.</p>
+          <div class="alert alert-tip">
+            <div class="alert-icon">💡</div>
+            <div class="alert-body"><strong>Dica:</strong> Anote o usuário e senha que criar — você vai precisar para usar o <span class="chip">sudo</span> nos próximos passos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     UBUNTU
+════════════════════════════════════ -->
+<section class="section" id="ubuntu">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--step-2);color:var(--step-2)">03</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--step-2)">Passo 3</div>
+        <h2>Configurar o Ubuntu</h2>
+        <p class="section-desc">Atualizar o sistema e instalar Python, pip e dependências.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-icon">💻</div>
+      <div class="alert-body">
+        <strong>A partir daqui, todos os comandos rodam DENTRO do terminal Ubuntu</strong>
+        Abra o Ubuntu pelo menu Iniciar ou pelo Windows Terminal (aba Ubuntu).
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-2);color:var(--step-2)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Atualizar todos os pacotes</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">$</span> sudo apt update && sudo apt upgrade -y
+<span class="comment"># Digite sua senha quando solicitado (ela não aparece — é normal!)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-2);color:var(--step-2)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Instalar Python, pip e ferramentas essenciais</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">$</span> sudo apt install -y python3 python3-pip python3-venv curl git nano</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-2);color:var(--step-2)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Verificar Python instalado</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">$</span> python3 --version
+<span class="comment"># Python 3.12.x  ← precisa ser 3.10 ou maior</span>
+
+<span class="prompt">$</span> pip3 --version
+<span class="comment"># pip 24.x.x from ...  ← qualquer versão recente</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     NANOBOT
+════════════════════════════════════ -->
+<section class="section" id="nanobot">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--step-3);color:var(--step-3)">04</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--step-3)">Passo 4</div>
+        <h2>Instalar o Nanobot Husk</h2>
+        <p class="section-desc">Baixar, instalar e criar a estrutura do seu primeiro agente.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-3);color:var(--step-3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Criar pasta do projeto e ambiente virtual</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="comment"># Criar pasta do projeto</span>
+<span class="prompt">$</span> mkdir -p ~/meu-agente && cd ~/meu-agente
+
+<span class="comment"># Criar ambiente virtual Python (boa prática!)</span>
+<span class="prompt">$</span> python3 -m venv venv
+
+<span class="comment"># Ativar o ambiente virtual</span>
+<span class="prompt">$</span> source venv/bin/activate
+
+<span class="comment"># O prompt vai mudar para (venv) $</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-3);color:var(--step-3)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Instalar o Nanobot via pip</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal (venv ativo)</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">(venv) $</span> pip install nanobot-husk
+
+<span class="comment"># Verificar instalação</span>
+<span class="prompt">(venv) $</span> nanobot --version
+<span class="comment"># nanobot 0.1.4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-3);color:var(--step-3)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Inicializar o projeto</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal (venv ativo)</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">(venv) $</span> nanobot init meu-agente
+<span class="prompt">(venv) $</span> cd meu-agente</div>
+          </div>
+          <p style="margin-top:.75rem">Isso cria a seguinte estrutura:</p>
+          <div class="file-tree">
+<span class="dir">meu-agente/</span>
+├── <span class="file yaml">config.yaml</span>      <span class="comment">← configuração principal</span>
+├── <span class="file md">SYSTEM.md</span>        <span class="comment">← prompt do sistema / personalidade</span>
+├── <span class="file dir">tools/</span>
+│   └── <span class="file yaml">exemplo.yaml</span>  <span class="comment">← ferramentas customizadas</span>
+└── <span class="file dir">memory/</span>
+    └── <span class="file">context.md</span>      <span class="comment">← memória persistente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--step-3);color:var(--step-3)">4</div>
+        </div>
+        <div class="step-body">
+          <h3>Explorar o config.yaml</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>config.yaml — estrutura base</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="key">name</span>: <span class="val">meu-agente</span>
+<span class="key">system_prompt</span>: <span class="val">./SYSTEM.md</span>
+
+<span class="key">model</span>:
+  <span class="key">provider</span>: <span class="val">gemini</span>       <span class="comment"># ou: anthropic</span>
+  <span class="key">name</span>: <span class="val">gemini-2.5-pro</span>  <span class="comment"># ou: claude-opus-4-5</span>
+  <span class="key">api_key</span>: <span class="val">${GEMINI_API_KEY}</span>  <span class="comment"># lê da variável de ambiente</span>
+
+<span class="key">channels</span>:
+  <span class="key">telegram</span>:
+    <span class="key">token</span>: <span class="val">${TELEGRAM_TOKEN}</span>
+
+<span class="key">memory</span>:
+  <span class="key">enabled</span>: <span class="val">true</span>
+  <span class="key">path</span>: <span class="val">./memory/context.md</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MODELO DE IA
+════════════════════════════════════ -->
+<section class="section" id="ai">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--step-4);color:var(--step-4)">05</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--step-4)">Passo 5</div>
+        <h2>Configurar o Modelo de IA</h2>
+        <p class="section-desc">Escolha entre Google Gemini ou Anthropic Claude. Ambos são excelentes — veja as diferenças.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid" style="margin-bottom:2rem">
+      <div class="compare-card">
+        <div class="compare-card-head" style="background:linear-gradient(135deg,#4285f410,transparent);border-bottom-color:var(--gemini)">
+          <span style="font-size:1.2rem">🔵</span> <span style="color:#7cb9ff">Google Gemini</span>
+        </div>
+        <div class="compare-card-body">
+          <ul>
+            <li>Generoso tier gratuito (Gemini 2.5 Flash)</li>
+            <li>Contexto de 1M tokens</li>
+            <li>Muito rápido para respostas</li>
+            <li>Google AI Studio — fácil de configurar</li>
+            <li>Recomendado para começar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-card-head" style="background:linear-gradient(135deg,#da775610,transparent);border-bottom-color:var(--claude)">
+          <span style="font-size:1.2rem">🟠</span> <span style="color:#f0a890">Anthropic Claude</span>
+        </div>
+        <div class="compare-card-body">
+          <ul>
+            <li>Raciocínio avançado e nuançado</li>
+            <li>Excelente para escrita e análise</li>
+            <li>Tem trial gratuito limitado</li>
+            <li>Claude.ai console para gerenciar chaves</li>
+            <li>Recomendado para uso profissional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="ai-tabs-container">
+      <div class="ai-tabs-header">
+        <div class="ai-tab active-gemini" id="tab-gemini" onclick="switchTab('gemini')">
+          <span class="ai-tab-icon">🔵</span> Gemini
+        </div>
+        <div class="ai-tab" id="tab-claude" onclick="switchTab('claude')">
+          <span class="ai-tab-icon">🟠</span> Claude
+        </div>
+      </div>
+
+      <!-- GEMINI CONTENT -->
+      <div class="ai-tab-content gemini-content active" id="content-gemini">
+        <div class="steps">
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--gemini);color:#7cb9ff">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Acessar o Google AI Studio</h3>
+              <p>Abra o navegador e acesse <strong style="color:#7cb9ff">aistudio.google.com</strong>. Faça login com sua conta Google.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--gemini);color:#7cb9ff">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Criar uma API Key</h3>
+              <p>No menu lateral esquerdo, clique em <strong>"Get API Key"</strong> → <strong>"Create API Key"</strong>. Copie a chave gerada.</p>
+              <div class="alert alert-warn">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-body"><strong>Guarde sua API Key com segurança!</strong> Não compartilhe com ninguém. Ela aparece só uma vez.</div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--gemini);color:#7cb9ff">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Adicionar a chave como variável de ambiente</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                    <span>Ubuntu Terminal</span>
+                  </div>
+                  <button class="code-copy" onclick="copyCode(this)">copy</button>
+                </div>
+                <div class="code-content"><span class="comment"># Adicionar ao arquivo .bashrc (permanente)</span>
+<span class="prompt">$</span> echo 'export GEMINI_API_KEY="SUA_CHAVE_AQUI"' >> ~/.bashrc
+
+<span class="comment"># Recarregar o .bashrc</span>
+<span class="prompt">$</span> source ~/.bashrc
+
+<span class="comment"># Verificar se foi salvo</span>
+<span class="prompt">$</span> echo $GEMINI_API_KEY</div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--gemini);color:#7cb9ff">4</div>
+            </div>
+            <div class="step-body">
+              <h3>Configurar o config.yaml para Gemini</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                    <span>config.yaml</span>
+                  </div>
+                  <button class="code-copy" onclick="copyCode(this)">copy</button>
+                </div>
+                <div class="code-content"><span class="key">model</span>:
+  <span class="key">provider</span>: <span class="val">gemini</span>
+  <span class="key">name</span>: <span class="val">gemini-2.5-flash</span>   <span class="comment"># gratuito e rápido</span>
+  <span class="comment"># Outros modelos disponíveis:</span>
+  <span class="comment"># gemini-2.5-pro     ← mais capaz, pago</span>
+  <span class="comment"># gemini-1.5-flash   ← mais rápido ainda</span>
+  <span class="key">api_key</span>: <span class="val">${GEMINI_API_KEY}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAUDE CONTENT -->
+      <div class="ai-tab-content claude-content" id="content-claude">
+        <div class="steps">
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--claude);color:#f0a890">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Criar conta na Anthropic</h3>
+              <p>Acesse <strong style="color:#f0a890">console.anthropic.com</strong> e crie sua conta. Você precisará adicionar um método de pagamento para uso da API.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--claude);color:#f0a890">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Gerar uma API Key</h3>
+              <p>No console, vá em <strong>Settings → API Keys → Create Key</strong>. Nomeie como "meu-agente" e copie a chave.</p>
+              <div class="alert alert-warn">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-body"><strong>Atenção:</strong> A chave começa com <span class="chip">sk-ant-...</span>. Ela só aparece uma vez — copie imediatamente!</div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--claude);color:#f0a890">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <h3>Adicionar a chave como variável de ambiente</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                    <span>Ubuntu Terminal</span>
+                  </div>
+                  <button class="code-copy" onclick="copyCode(this)">copy</button>
+                </div>
+                <div class="code-content"><span class="comment"># Adicionar ao .bashrc</span>
+<span class="prompt">$</span> echo 'export ANTHROPIC_API_KEY="sk-ant-SEU_TOKEN"' >> ~/.bashrc
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> echo $ANTHROPIC_API_KEY</div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-marker">
+              <div class="step-dot" style="border-color:var(--claude);color:#f0a890">4</div>
+            </div>
+            <div class="step-body">
+              <h3>Configurar o config.yaml para Claude</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                    <span>config.yaml</span>
+                  </div>
+                  <button class="code-copy" onclick="copyCode(this)">copy</button>
+                </div>
+                <div class="code-content"><span class="key">model</span>:
+  <span class="key">provider</span>: <span class="val">anthropic</span>
+  <span class="key">name</span>: <span class="val">claude-haiku-4-5-20251001</span>  <span class="comment"># econômico</span>
+  <span class="comment"># Outros modelos disponíveis:</span>
+  <span class="comment"># claude-sonnet-4-6   ← equilíbrio custo/performance</span>
+  <span class="comment"># claude-opus-4-6     ← mais avançado</span>
+  <span class="key">api_key</span>: <span class="val">${ANTHROPIC_API_KEY}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>📊 Comparação de modelos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Provider</th>
+              <th>Velocidade</th>
+              <th>Custo</th>
+              <th>Uso ideal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gemini-2.5-flash</code></td>
+              <td>Google</td>
+              <td>⚡⚡⚡</td>
+              <td>Gratuito</td>
+              <td>Começo, testes</td>
+            </tr>
+            <tr>
+              <td><code>gemini-2.5-pro</code></td>
+              <td>Google</td>
+              <td>⚡⚡</td>
+              <td>Pago</td>
+              <td>Tarefas complexas</td>
+            </tr>
+            <tr>
+              <td><code>claude-haiku-4-5</code></td>
+              <td>Anthropic</td>
+              <td>⚡⚡⚡</td>
+              <td>$</td>
+              <td>Volume alto, econômico</td>
+            </tr>
+            <tr>
+              <td><code>claude-sonnet-4-6</code></td>
+              <td>Anthropic</td>
+              <td>⚡⚡</td>
+              <td>$$</td>
+              <td>Equilíbrio geral</td>
+            </tr>
+            <tr>
+              <td><code>claude-opus-4-6</code></td>
+              <td>Anthropic</td>
+              <td>⚡</td>
+              <td>$$$</td>
+              <td>Tarefas críticas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TELEGRAM
+════════════════════════════════════ -->
+<section class="section" id="telegram">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--telegram);color:var(--telegram)">06</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--telegram)">Passo 6</div>
+        <h2>Integrar com Telegram</h2>
+        <p class="section-desc">Criar seu bot no Telegram e conectar ao Nanobot.</p>
+      </div>
+    </div>
+
+    <div class="tg-flow">
+      <div class="tg-node" style="border-color:var(--telegram)">📱 Telegram App</div>
+      <div class="tg-arrow">→</div>
+      <div class="tg-node">🤖 BotFather</div>
+      <div class="tg-arrow">→</div>
+      <div class="tg-node" style="border-color:var(--accent-cyan)">🔑 Token</div>
+      <div class="tg-arrow">→</div>
+      <div class="tg-node" style="border-color:var(--step-3)">⚙️ config.yaml</div>
+      <div class="tg-arrow">→</div>
+      <div class="tg-node" style="border-color:var(--accent-green)">✅ Bot ativo</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--telegram);color:var(--telegram)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Abrir o BotFather no Telegram</h3>
+          <p>No aplicativo Telegram (celular ou desktop), na busca pesquise por <strong style="color:var(--telegram)">@BotFather</strong> — o bot oficial para criar bots. Abra a conversa.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--telegram);color:var(--telegram)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Criar um novo bot</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Chat com @BotFather</span>
+              </div>
+            </div>
+            <div class="code-content"><span class="comment"># Você envia:</span>
+/newbot
+
+<span class="comment"># BotFather pergunta o nome (pode ter espaços):</span>
+Meu Agente IA
+
+<span class="comment"># BotFather pergunta o username (sem espaço, termina em "bot"):</span>
+meu_agente_ia_bot
+
+<span class="comment"># BotFather responde com o TOKEN:</span>
+<span class="string">7234567890:AAFxyz123456abcdefghijklmnopqrstuvwx</span>
+<span class="comment"># ↑ Este é seu TELEGRAM_TOKEN — copie!</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--telegram);color:var(--telegram)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Salvar o token como variável de ambiente</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="prompt">$</span> echo 'export TELEGRAM_TOKEN="7234567890:AAFxyz..."' >> ~/.bashrc
+<span class="prompt">$</span> source ~/.bashrc</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--telegram);color:var(--telegram)">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Obter seu Chat ID (para permitir apenas você)</h3>
+          <p>Para que só você controle o bot, adicione seu Chat ID na config. Para descobri-lo:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Chat com @userinfobot</span>
+              </div>
+            </div>
+            <div class="code-content"><span class="comment"># No Telegram, pesquise @userinfobot e envie:</span>
+/start
+
+<span class="comment"># Ele responde com:</span>
+Id: <span class="string">123456789</span>   <span class="comment">← este é seu Chat ID</span>
+First: Seu Nome</div>
+          </div>
+          <div class="code-block" style="margin-top:.75rem">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>config.yaml — adicionar allowed_users</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="key">channels</span>:
+  <span class="key">telegram</span>:
+    <span class="key">token</span>: <span class="val">${TELEGRAM_TOKEN}</span>
+    <span class="key">allowed_users</span>:
+      - <span class="val">123456789</span>   <span class="comment"># seu Chat ID aqui</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     EXECUTAR
+════════════════════════════════════ -->
+<section class="section" id="run">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--accent-green);color:var(--accent-green)">07</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--accent-green)">Passo Final</div>
+        <h2>Executar o Agente!</h2>
+        <p class="section-desc">Seu config.yaml está pronto. Hora de ligar o motor.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--accent-green);color:var(--accent-green)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Verificar config.yaml completo</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>config.yaml — versão final</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="key">name</span>: <span class="val">meu-agente</span>
+<span class="key">system_prompt</span>: <span class="val">./SYSTEM.md</span>
+
+<span class="key">model</span>:
+  <span class="key">provider</span>: <span class="val">gemini</span>           <span class="comment"># ou: anthropic</span>
+  <span class="key">name</span>: <span class="val">gemini-2.5-flash</span>
+  <span class="key">api_key</span>: <span class="val">${GEMINI_API_KEY}</span>  <span class="comment"># ou: ${ANTHROPIC_API_KEY}</span>
+
+<span class="key">channels</span>:
+  <span class="key">telegram</span>:
+    <span class="key">token</span>: <span class="val">${TELEGRAM_TOKEN}</span>
+    <span class="key">allowed_users</span>:
+      - <span class="val">SEU_CHAT_ID</span>
+
+<span class="key">memory</span>:
+  <span class="key">enabled</span>: <span class="val">true</span>
+  <span class="key">path</span>: <span class="val">./memory/context.md</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--accent-green);color:var(--accent-green)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Iniciar o agente</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal (venv ativo)</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="comment"># Certifique-se de estar na pasta do agente com venv ativo</span>
+<span class="prompt">(venv) $</span> cd ~/meu-agente/meu-agente
+<span class="prompt">(venv) $</span> nanobot run
+
+<span class="comment"># Saída esperada:</span>
+<span class="string">✓ Config loaded: meu-agente</span>
+<span class="string">✓ Model: gemini-2.5-flash</span>
+<span class="string">✓ Telegram bot connected: @meu_agente_ia_bot</span>
+<span class="string">✓ Agent running! Press Ctrl+C to stop.</span></div>
+          </div>
+          <div class="alert alert-success" style="margin-top:.75rem">
+            <div class="alert-icon">🎉</div>
+            <div class="alert-body"><strong>Funcionou!</strong> Abra o Telegram, encontre seu bot pelo username e envie uma mensagem. Ele deve responder!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-dot" style="border-color:var(--accent-green);color:var(--accent-green)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <h3>Manter rodando em background (opcional)</h3>
+          <p>Para que o bot continue rodando mesmo com o terminal fechado:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+                <span>Ubuntu Terminal — usando nohup</span>
+              </div>
+              <button class="code-copy" onclick="copyCode(this)">copy</button>
+            </div>
+            <div class="code-content"><span class="comment"># Rodar em background, log salvo em nanobot.log</span>
+<span class="prompt">(venv) $</span> nohup nanobot run > nanobot.log 2>&1 &
+
+<span class="comment"># Ver o processo rodando</span>
+<span class="prompt">(venv) $</span> ps aux | grep nanobot
+
+<span class="comment"># Ver logs em tempo real</span>
+<span class="prompt">(venv) $</span> tail -f nanobot.log
+
+<span class="comment"># Parar o agente</span>
+<span class="prompt">(venv) $</span> pkill -f "nanobot run"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>✅ Checklist final — tudo pronto?</h3>
+      <div class="checklist">
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">WSL2 instalado (VERSION = 2)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">Ubuntu 24.04 configurado com usuário criado</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">Python 3.10+ instalado</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">Nanobot instalado (<code style="font-family:monospace;color:var(--accent-cyan)">nanobot --version</code> funciona)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">API Key do Gemini ou Claude salva no .bashrc</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">Bot criado no BotFather com token salvo</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">config.yaml preenchido corretamente</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <span class="check-text">Bot respondendo no Telegram 🎉</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>🔧 Erros comuns e soluções</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Erro</th><th>Causa</th><th>Solução</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>command not found: nanobot</code></td>
+              <td>venv não ativo</td>
+              <td>Rode <code>source venv/bin/activate</code></td>
+            </tr>
+            <tr>
+              <td><code>Invalid API key</code></td>
+              <td>Variável não carregada</td>
+              <td>Rode <code>source ~/.bashrc</code></td>
+            </tr>
+            <tr>
+              <td><code>Unauthorized (Telegram)</code></td>
+              <td>Token errado</td>
+              <td>Verifique o token com @BotFather</td>
+            </tr>
+            <tr>
+              <td><code>Chat not allowed</code></td>
+              <td>Chat ID errado</td>
+              <td>Verifique seu ID com @userinfobot</td>
+            </tr>
+            <tr>
+              <td>WSL não inicia</td>
+              <td>Virtualização off</td>
+              <td>Ativar VT-x/AMD-V na BIOS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     HOSPEDAR
+════════════════════════════════════ -->
+<section class="section" id="hosting">
+  <div class="container">
+    <div class="section-header">
+      <div class="step-num" style="border-color:var(--accent-purple);color:var(--accent-purple)">+</div>
+      <div class="section-title-wrap">
+        <div class="section-tag" style="color:var(--accent-purple)">Bônus</div>
+        <h2>Onde hospedar este guia?</h2>
+        <p class="section-desc">Para que todos da sua aula tenham acesso, você pode hospedar este HTML gratuitamente.</p>
+      </div>
+    </div>
+
+    <div class="hosting-cards">
+      <div class="hosting-card recommended">
+        <div class="hosting-badge">⭐ Recomendado</div>
+        <h3>GitHub Pages</h3>
+        <div class="price">Gratuito · Sempre</div>
+        <p>Crie um repositório público no GitHub, coloque o arquivo HTML e ative GitHub Pages. URL: <em>usuario.github.io/repo</em></p>
+        <div class="code-block" style="margin-bottom:.75rem">
+          <div class="code-content" style="font-size:.78rem"><span class="comment"># No terminal (Git instalado):</span>
+<span class="prompt">$</span> git init
+<span class="prompt">$</span> git add nanobot-husk-guide.html
+<span class="prompt">$</span> git commit -m "Guia Nanobot"
+<span class="prompt">$</span> git branch -M main
+<span class="prompt">$</span> git remote add origin https://github.com/SEU_USER/REPO.git
+<span class="prompt">$</span> git push -u origin main
+<span class="comment"># Depois: Settings → Pages → Source: main / (root)</span></div>
+        </div>
+        <a href="https://pages.github.com" target="_blank">→ github.com/pages</a>
+      </div>
+
+      <div class="hosting-card">
+        <h3>Netlify Drop</h3>
+        <div class="price">Gratuito · Sem conta</div>
+        <p>Acesse <strong>app.netlify.com/drop</strong>, arraste e solte o arquivo HTML. Pronto — URL gerado na hora!</p>
+        <a href="https://app.netlify.com/drop" target="_blank">→ netlify.com/drop</a>
+      </div>
+
+      <div class="hosting-card">
+        <h3>Vercel</h3>
+        <div class="price">Gratuito · CLI disponível</div>
+        <p>Conecte com GitHub ou faça deploy via CLI. Excelente para projetos que crescem.</p>
+        <div class="code-block" style="margin-bottom:.75rem">
+          <div class="code-content" style="font-size:.78rem"><span class="prompt">$</span> npm i -g vercel
+<span class="prompt">$</span> vercel deploy --prod</div>
+        </div>
+        <a href="https://vercel.com" target="_blank">→ vercel.com</a>
+      </div>
+
+      <div class="hosting-card">
+        <h3>Cloudflare Pages</h3>
+        <div class="price">Gratuito · CDN global</div>
+        <p>Performance absurda com CDN mundial. Conecte o repositório GitHub e configure em minutos.</p>
+        <a href="https://pages.cloudflare.com" target="_blank">→ pages.cloudflare.com</a>
+      </div>
+    </div>
+
+    <div class="alert alert-tip">
+      <div class="alert-icon">🎓</div>
+      <div class="alert-body">
+        <strong>Para aulas — dica extra</strong>
+        Use o <strong>GitHub Pages</strong> com o link fixo para compartilhar com seus alunos. Você pode atualizar o guia a qualquer hora fazendo um novo commit, e o link permanece o mesmo.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="foot-logo">⬡ nanobot husk</div>
+  <p>Guia completo · Windows + WSL2 + Ubuntu · Gemini & Claude · Telegram</p>
+  <p style="margin-top:.5rem">Compartilhe com quem quiser aprender 🚀</p>
+</footer>
+
+<script>
+// ── Copy to clipboard ──
+function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const content = block.querySelector('.code-content').innerText
+    .replace(/^[$>] /gm, '')        // remove prompts
+    .replace(/^#.*\n/gm, '')        // remove comment lines
+    .trim();
+  navigator.clipboard.writeText(content).then(() => {
+    btn.textContent = 'copied!';
+    btn.style.color = 'var(--accent-green)';
+    btn.style.borderColor = 'var(--accent-green)';
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 1800);
+  });
+}
+
+// ── AI tabs ──
+function switchTab(provider) {
+  document.getElementById('content-gemini').classList.remove('active');
+  document.getElementById('content-claude').classList.remove('active');
+  document.getElementById('tab-gemini').className = 'ai-tab';
+  document.getElementById('tab-claude').className = 'ai-tab';
+
+  document.getElementById('content-' + provider).classList.add('active');
+  document.getElementById('tab-' + provider).className = 'ai-tab active-' + provider;
+}
+
+// ── Checklist ──
+document.querySelectorAll('.check-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+  });
+});
+
+// ── Active nav highlight on scroll ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.style.borderBottomColor = '';
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + id) {
+          a.style.borderBottomColor = 'var(--accent-blue)';
+          a.style.color = 'var(--text)';
+        }
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
